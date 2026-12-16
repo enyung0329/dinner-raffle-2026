@@ -24,3 +24,11 @@ window.revealWithWheel=function(w,eligible){publish(state('spinning',w));return 
 window.showWinner=function(w){const value=oldShow(w);publish(state('result',w));return value};
 const reset=document.getElementById('newEvent');if(reset)reset.addEventListener('click',()=>{if(data.wins.length===0)publish(state('waiting'))});
 })();
+
+// Accept the web configuration copied from the Firebase console.
+(function(){
+const button=document.getElementById('liveConnect'),field=document.getElementById('liveConfig');if(!button||!field)return;
+const keys=['apiKey','authDomain','databaseURL','projectId','appId'];
+button.addEventListener('click',()=>{let raw=field.value,parsed={};try{parsed=JSON.parse(raw)}catch{for(const key of keys){const re=new RegExp('(?:^|[\\s,{])(?:["\']?'+key+'["\']?)\\s*:\\s*(["\'])(.*?)\\1');const match=raw.match(re);if(match)parsed[key]=match[2]}}const clean={};for(const key of keys)if(typeof parsed[key]==='string')clean[key]=parsed[key];if(clean.apiKey&&clean.projectId&&clean.databaseURL)field.value=JSON.stringify(clean,null,2)},true);
+const details=field.closest('details');if(details){const link=document.createElement('a');link.href='https://console.firebase.google.com/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='開啟 Firebase 控制台';details.querySelector('summary').after(link);const steps=details.querySelectorAll('li');if(steps.length>=3){steps[0].textContent='建立 Firebase 專案，新增網頁應用程式，複製 firebaseConfig 設定。可直接貼上設定程式碼。';steps[1].textContent='在 Authentication → Sign-in method 啟用 Anonymous，再建立 Realtime Database。建立後將資料庫網址填入設定的 databaseURL。';steps[2].textContent='在 Realtime Database → Rules 貼上以下規則並發布。分享連結的人可讀取公布的中獎資料。'}}
+})();
