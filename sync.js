@@ -32,3 +32,13 @@ const keys=['apiKey','authDomain','databaseURL','projectId','appId'];
 button.addEventListener('click',()=>{let raw=field.value,parsed={};try{parsed=JSON.parse(raw)}catch{for(const key of keys){const re=new RegExp('(?:^|[\\s,{])(?:["\']?'+key+'["\']?)\\s*:\\s*(["\'])(.*?)\\1');const match=raw.match(re);if(match)parsed[key]=match[2]}}const clean={};for(const key of keys)if(typeof parsed[key]==='string')clean[key]=parsed[key];if(clean.apiKey&&clean.projectId&&clean.databaseURL)field.value=JSON.stringify(clean,null,2)},true);
 const details=field.closest('details');if(details){const link=document.createElement('a');link.href='https://console.firebase.google.com/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='開啟 Firebase 控制台';details.querySelector('summary').after(link);const steps=details.querySelectorAll('li');if(steps.length>=3){steps[0].textContent='建立 Firebase 專案，新增網頁應用程式，複製 firebaseConfig 設定。可直接貼上設定程式碼。';steps[1].textContent='在 Authentication → Sign-in method 啟用 Anonymous，再建立 Realtime Database。建立後將資料庫網址填入設定的 databaseURL。';steps[2].textContent='在 Realtime Database → Rules 貼上以下規則並發布。分享連結的人可讀取公布的中獎資料。'}}
 })();
+
+// Public web configuration. Database writes are protected by Firebase rules.
+(function(){
+const field=document.getElementById('liveConfig');if(!field)return;
+const config={apiKey:'AIzaSyCD8mxM1JCJH-muzu_dGkjfeudhqxHRr9k',authDomain:'raffle-live-2026.firebaseapp.com',databaseURL:'https://raffle-live-2026-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'raffle-live-2026',appId:'1:626518359493:web:63f1e9d9118eae3b651fac'};
+if(!field.value)field.value=JSON.stringify(config,null,2);
+const status=document.getElementById('liveStatusHost');if(status)status.textContent='雲端設定已備妥，請按「建立分享活動」。';
+const details=field.closest('details');if(details)details.querySelector('summary').textContent='雲端設定（已完成，通常不需修改）';
+try{if(localStorage.getItem('raffleLiveRoom'))document.getElementById('liveRetry').click()}catch(e){}
+})();
