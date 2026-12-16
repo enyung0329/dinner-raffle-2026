@@ -1,20 +1,23 @@
 # 抽獎活動（祝您中大獎）
 
-單一 HTML 的抽獎活動頁面，可透過 GitHub Pages 開啟。
+網站：https://enyung0329.github.io/dinner-raffle-2026/
 
-## 功能
+## 主持人操作
 
-- 可選摸彩券號碼或來賓姓名名單
-- 支援 Excel 複製貼上姓名；抽出後直接顯示人名
-- 獎品清單可手動新增或以 CSV 匯入
-- 支援一般獎、大獎、贊助人、中途新增與修改獎項
-- 抽出後以大畫面公告，並可列印最終中獎名單
-- 一人最多中獎一次；大獎待一般獎抽完後開放
+1. 選擇摸彩券號碼或來賓姓名，加入獎品或從 Excel 貼上匯入。
+2. 一般獎由下往上抽，之後逐一抽大獎。抽獎中可新增、修改及拖拉排序。每人最多中獎一次。
+3. 中獎後會顯示公告，列印功能可輸出最終中獎名單。
 
-## GitHub Pages
+## 來賓即時觀看
 
-此專案已含 GitHub Actions 部署流程。將內容推送到 `main` 分支後，GitHub Actions 會部署靜態網站。到 repository 的 **Settings → Pages** 確認 Build and deployment source 設為 **GitHub Actions**。部署完成後，網站網址會顯示在 Pages 設定頁。
+主持人先完成一次 Firebase 設定。沒有設定時，本機抽獎仍可使用。
 
-## 抽獎資料與隱私
+1. 到 https://console.firebase.google.com/ 建立專案並新增網頁應用程式，取得 firebaseConfig。
+2. 在 Authentication 的 Sign-in method 啟用 Anonymous，建立 Realtime Database，將資料庫網址加入設定的 databaseURL。
+3. 在網站展開「首次設定雲端同步」，複製資料庫規則，貼到 Firebase Realtime Database 的 Rules 並發布。請勿使用公開寫入規則。
+4. 將 firebaseConfig 貼進網站，按「建立分享活動」。分享連結或 QR Code 給來賓。來賓開啟後即可觀看，不需要登入。
+5. 主持人重新整理網頁後，按「恢復同步」。請使用原本的瀏覽器，以保留匿名登入與本機抽獎資料。
 
-這是純前端網頁，不會把參加者名單或中獎資料傳送到 GitHub 或伺服器。抽獎資料存放在目前操作裝置的瀏覽器 `localStorage`，因此不同裝置或不同瀏覽器不會自動同步。活動時請在同一台主控電腦和同一個瀏覽器操作。公開的是程式碼與網頁本身，不要把真實來賓名單或其他個人資料加入 repository。
+## 隱私與網路
+
+即時同步需要網路及 Firebase。只有已公布的獎品、贊助人與中獎姓名或號碼會上傳；完整來賓名單留在主持人的瀏覽器。取得分享連結的人都可以看公告，請先確認姓名公告方式符合活動需求。不要將真實名單或私密金鑰提交到公開 GitHub。Firebase 服務有用量限制，活動前請先測試。
